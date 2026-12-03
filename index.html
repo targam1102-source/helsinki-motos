@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Helsinki Motos Курьертус — Переезды и аренда машин</title>
+<style>
+  /* Сброс и базовые стили */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; background: #f8fafc; color: #222;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  header {
+    background: #0057b7;
+    color: white;
+    padding: 1rem 2rem;
+    text-align: center;
+  }
+  header h1 {
+    margin:0; font-weight: 700;
+  }
+  main {
+    max-width: 900px; margin: 2rem auto; padding: 0 1rem;
+  }
+  h2 {
+    color: #0057b7;
+    margin-bottom: 0.5rem;
+  }
+  section {
+    margin-bottom: 2rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgb(0 0 0 / 0.05);
+  }
+  /* Услуги */
+  .services-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .service-card {
+    flex: 1 1 200px;
+    background: #e3f2fd;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 3px 5px rgb(0 0 0 / 0.1);
+    font-weight: 600;
+    color: #004a99;
+    transition: background 0.3s ease;
+  }
+  .service-card:hover {
+    background: #bbdefb;
+  }
+  /* Калькулятор и форма */
+  label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  input, select {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+  input[type="number"] {
+    max-width: 100px;
+  }
+  button {
+    margin-top: 1.5rem;
+    background: #0057b7;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #003d7a;
+  }
+  /* Результат */
+  .result {
+    margin-top: 1rem;
+    background: #e8f0fe;
+    padding: 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #003d7a;
+  }
+  /* Адаптив */
+  @media (max-width: 600px) {
+    .services-list {
+      flex-direction: column;
+    }
+  }
+  /* Ошибки формы */
+  .error {
+    color: #b00020;
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Helsinki Motos Курьертус</h1>
+  <p>Переезды, аренда машин и грузчики в Хельсинки</p>
+</header>
+
+<main>
+  <section id="services">
+    <h2>Наши услуги</h2>
+    <div class="services-list">
+      <div class="service-card">Переезд квартир и офисов</div>
+      <div class="service-card">Аренда грузовой машины</div>
+      <div class="service-card">Доставка мебели и техники</div>
+      <div class="service-card">Услуги грузчиков</div>
+      <div class="service-card">Упаковка и разборка мебели</div>
+      <div class="service-card">Экспресс-переезды</div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <h2>Калькулятор стоимости</h2>
+    <form id="calcForm" novalidate>
+      <label for="service">Выберите услугу:</label>
+      <select id="service" name="service" required>
+        <option value="">-- Выберите --</option>
+        <option value="moving">Переезд</option>
+        <option value="rent">Аренда машины</option>
+        <option value="delivery">Доставка</option>
+        <option value="loaders">Услуги грузчиков</option>
+      </select>
+
+      <label for="date">Дата переезда/услуги:</label>
+      <input type="date" id="date" name="date" required min="" />
+
+      <label for="time">Время (час):</label>
+      <select id="time" name="time" required>
+        <option value="">-- Выберите --</option>
+        <option value="8">8:00</option>
+        <option value="9">9:00</option>
+        <option value="10">10:00</option>
+        <option value="11">11:00</option>
+        <option value="12">12:00</option>
+        <option value="13">13:00</option>
+        <option value="14">14:00</option>
+        <option value="15">15:00</option>
+        <option value="16">16:00</option>
+        <option value="17">17:00</option>
+      </select>
+
+      <label for="fromAddress">Адрес отправления:</label>
+      <input type="text" id="fromAddress" name="fromAddress" placeholder="Улица, дом" required />
+
+      <label for="toAddress">Адрес назначения:</label>
+      <input type="text" id="toAddress" name="toAddress" placeholder="Улица, дом" required />
+
+      <label for="fromFloor">Этаж (откуда):</label>
+      <input type="number" id="fromFloor" name="fromFloor" min="0" max="20" value="0" required />
+
+      <label for="toFloor">Этаж (куда):</label>
+      <input type="number" id="toFloor" name="toFloor" min="0" max="20" value="0" required />
+
+      <label for="itemsCount">Количество крупных предметов:</label>
+      <input type="number" id="itemsCount" name="itemsCount" min="1" max="100" value="1" required />
+
+      <button type="submit">Рассчитать и заказать</button>
+    </form>
+
+    <div id="result" class="result" style="display:none;"></div>
+  </section>
+
+  <section id="contacts">
+    <h2>Контакты и обратная связь</h2>
+    <p>Телефон: +358 40 123 4567</p>
+    <p>Email: info@helsinkimotos.fi</p>
+    <p>Адрес офиса: Helsinki, Finland (условный)</p>
+  </section>
+</main>
+
+<script>
+  // Установка минимальной даты = сегодня
+  const dateInput = document.getElementById('date');
+  const todayISO = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', todayISO);
+
+  // Форма и обработка
+  const form = document.getElementById('calcForm');
+  const resultDiv = document.getElementById('result');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Валидация простая
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    // Сбор данных
+    const service = form.service.value;
+    const date = form.date.value;
+    const time = form.time.value;
+    const fromAddress = form.fromAddress.value.trim();
+    const toAddress = form.toAddress.value.trim();
+    const fromFloor = parseInt(form.fromFloor.value);
+    const toFloor = parseInt(form.toFloor.value);
+    const itemsCount = parseInt(form.itemsCount.value);
+
+    // Простейший расчет стоимости
+    let basePrice = 50; // базовая ставка
+
+    // Коэффициенты по услуге
+    const servicePrices = {
+      moving: 30,
+      rent: 40,
+      delivery: 20,
+      loaders: 15,
+    };
+    const servicePrice = servicePrices[service] || 0;
+
+    // Этажи считаются как дополнительно по 10 евро за каждый этаж (суммарно)
+    const floorsCount = Math.abs(toFloor - fromFloor);
+    const floorPrice = floorsCount * 10;
+
+    // Цена за количество предметов (например, +5 евро за каждый предмет, кроме первого)
+    const itemsPrice = (itemsCount > 1) ? (itemsCount -1) * 5 : 0;
+
+    // Общая сумма
+    const totalPrice = basePrice + servicePrice + floorPrice + itemsPrice;
+
+    // Вывод результата
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+      <strong>Ваш заказ:</strong><br />
+      Услуга: ${capitalize(service)}<br />
+      Дата и время: ${date} в ${time}:00<br />
+      Откуда: ${fromAddress}, этаж ${fromFloor}<br />
+      Куда: ${toAddress}, этаж ${toFloor}<br />
+      Кол-во предметов: ${itemsCount}<br />
+      <strong>Примерная стоимость: €${totalPrice}</strong><br />
+      <em>Это демонстрационная версия, данные условные.</em>
+    `;
+
+    // Можно добавить сброс формы, если надо:
+    // form.reset();
+  });
+
+  function capitalize(str) {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+</script>
+
+</body>
+</html>
